@@ -303,3 +303,16 @@ button:hover {
         padding: 13px 19px;
     }
 }
+
+
+.quiz-instruction {
+    background: #fff0f5;
+    border: 2px dashed #ff8fab;
+    color: #c44569;
+    padding: 15px 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
