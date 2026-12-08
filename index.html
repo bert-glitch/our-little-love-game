@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strawberry Love Quest 🍓</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="floating-hearts" id="hearts"></div>
+
+    <main class="container">
+
+        <!-- WELCOME PAGE -->
+        <section class="page active" id="welcome">
+            <div class="strawberry">🍓</div>
+
+            <p class="tagline">A SPECIAL ADVENTURE FOR MY FAVORITE PERSON</p>
+
+            <h1>Welcome to<br>
+                <span>Strawberry Love Quest, Cutieee!</span>
+            </h1>
+
+            <p class="description">
+                Hello, my pretty girl! 💗<br>
+                Ready naka sa examination, love?
+            </p>
+
+            <p class="small-text">
+                Warning: This website contains excessive sweetness,
+                questionable questions, and a suspicious boyfriend.
+            </p>
+
+            <button class="primary-btn" onclick="startGame()">
+                START THE ADVENTURE 💗
+            </button>
+
+            <p class="footer-note">Made with love and a little bit of craziness.</p>
+        </section>
+
+
+        <!-- QUIZ PAGE -->
+        <section class="page" id="quiz">
+
+            <p class="tagline">LEVEL 1: THE LOVE EXAMINATION</p>
+
+            <div class="progress">
+                <div id="quizProgress"></div>
+            </div>
+
+            <p id="questionNumber" class="small-text"></p>
+
+            <h2 id="question">Question goes here</h2>
+
+            <div id="answerButtons" class="answer-container"></div>
+
+            <p id="quizMessage" class="message"></p>
+
+        </section>
+
+
+        <!-- CUDDLE CHALLENGE -->
+        <section class="page" id="cuddle">
+
+            <div class="strawberry">🧸</div>
+
+            <p class="tagline">LEVEL 2: CUDDLE AUTHORIZATION</p>
+
+            <h2>Do you want a cuddle?</h2>
+
+            <p class="description">
+                Your boyfriend is currently requesting one
+                (1) unlimited cuddle session.
+            </p>
+
+            <div class="button-area">
+                <button class="primary-btn" onclick="approveCuddle()">
+                    YES! 🥰
+                </button>
+
+                <button class="no-btn" id="noButton">
+                    NO 😈
+                </button>
+            </div>
+
+            <p id="cuddleMessage" class="message"></p>
+
+        </section>
+
+
+        <!-- BOYFRIEND APPRECIATION -->
+        <section class="page" id="appreciation">
+
+            <div class="strawberry">💌</div>
+
+            <p class="tagline">LEVEL 3: BOYFRIEND EVALUATION</p>
+
+            <h2>Is your boyfriend handsome?</h2>
+
+            <p class="description">
+                Please answer honestly. Nag tan-aw raba ko HAHAHA. 👀
+            </p>
+
+            <div class="answer-container">
+                <button class="primary-btn" onclick="appreciationAnswer(true)">
+                    YES, VERY HANDSOME! 😘
+                </button>
+
+                <button class="secondary-btn" onclick="appreciationAnswer(false)">
+                    NO. 😭
+                </button>
+            </div>
+
+            <p id="appreciationMessage" class="message"></p>
+
+        </section>
+
+
+        <!-- LOVE METER -->
+        <section class="page" id="loveMeter">
+
+            <div class="strawberry">❤️</div>
+
+            <p class="tagline">LEVEL 4: LOVE CALCULATOR</p>
+
+            <h2>How much do you love me?</h2>
+
+            <p class="description">
+                Move the slider to show your love.
+            </p>
+
+            <div class="meter-box">
+
+                <h1 id="loveValue">50%</h1>
+
+                <input
+                    type="range"
+                    id="loveSlider"
+                    min="0"
+                    max="100"
+                    value="50"
+                >
+
+                <p id="loveMessage" class="message">
+                    Hmm... suspicious. 🤨
+                </p>
+
+            </div>
+
+            <button class="primary-btn" onclick="submitLove()">
+                SUBMIT MY LOVE 💗
+            </button>
+
+        </section>
+
+
+        <!-- FINAL BOSS -->
+        <section class="page" id="finalBoss">
+
+            <div class="strawberry">👑</div>
+
+            <p class="tagline">FINAL LEVEL: RELATIONSHIP CHALLENGE</p>
+
+            <h2>The Final Boss!</h2>
+
+            <p class="description">
+                Answer this final question to unlock your surprise.
+            </p>
+
+            <div class="final-question">
+                <h3>
+                    Will you continue making beautiful memories
+                    with me?
+                </h3>
+
+                <button class="primary-btn" onclick="finishGame()">
+                    OF COURSE! FOREVER! 💗
+                </button>
+
+                <button class="secondary-btn" onclick="finalNo()">
+                    LET ME THINK... 🤔
+                </button>
+            </div>
+
+            <p id="finalMessage" class="message"></p>
+
+        </section>
+
+
+        <!-- PHOTO GALLERY -->
+        <section class="page" id="gallery">
+
+            <div class="strawberry">🍓</div>
+
+            <p class="tagline">OUR LITTLE WORLD</p>
+
+            <h1>Our Beautiful Memories 💗</h1>
+
+            <p class="description">
+                Every picture holds a memory.
+                And every memory reminds me how lucky I am to have you.
+            </p>
+
+            <div class="gallery">
+
+                <div class="photo-card">
+                    <img src="image/photo1.jpg" alt="Our first memory"
+                         onerror="this.style.display='none'">
+                    <p>Our favorite moment ❤️</p>
+                </div>
+
+                <div class="photo-card">
+                    <img src="image/photo2.jpg" alt="Our second memory"
+                         onerror="this.style.display='none'">
+                    <p>My favorite person 🥰</p>
+                </div>
+
+                <div class="photo-card">
+                    <img src="image/photo3.jpg" alt="Our third memory"
+                         onerror="this.style.display='none'">
+                    <p>Little moments, big memories 🌷</p>
+                </div>
+
+                <div class="photo-card">
+                    <img src="image/photo4.jpg" alt="Our fourth memory"
+                         onerror="this.style.display='none'">
+                    <p>More memories to come 💗</p>
+                </div>
+
+                <div class="photo-card">
+                    <img src="image/photo5.jpg" alt="Our fifth memory">
+                    <p>Forever my favorite person 💕</p>
+                </div>
+
+                <div class="photo-card">
+                    <img src="image/photo6.jpg" alt="Our sixth memory">
+                    <p>Our story continues 🍓</p>
+                </div>
+
+            </div>
+
+            <div class="love-letter">
+
+                <h2>Happy Monthsary, Loveyy! 💌</h2>
+
+                <p>
+                    Loveeee, thank you for being part of my life, 
+                    thankful kaayo ems nga nakaila tika.
+                    I know I may not be perfect, but I promise to keep
+                    learning how to love you better every day.
+                    I did my best to make this game special for you, 
+                    and I hope it brings a smile to your face mwehehe.
+                    Sorry BTW, sometimes I am the reason why you would get mad, 
+                    but I promise to always try my best to make you happy 
+                    and be the best boyfriend I can be for you.
+                </p>
+
+                <p>
+                    I hope we continue creating memories,
+                    laughing at silly things, supporting each other,
+                    and choosing each other through every season.
+                </p>
+
+                <h3>I love you so much!<p> IMISSYOUUUUUU</p> 🍓❤️</h3>
+
+                <p class="small-text">
+                    Your favorite kaaway, your favorite distraction,
+                    and the one who givss you kisses. 😘
+                </p>
+
+            </div>
+
+            <button class="primary-btn" onclick="restartGame()">
+                PLAY AGAIN 🔄
+            </button>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
