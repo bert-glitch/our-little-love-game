@@ -237,7 +237,50 @@ function approveCuddle() {
 }
 
 
+
 // 5. BOYFRIEND APPRECIATION
+
+const noAppreciationButton =
+    document.getElementById("noAppreciationButton");
+
+noAppreciationButton.addEventListener("click", function() {
+
+    const message = document.getElementById("appreciationMessage");
+
+    message.textContent =
+        "LAGOT LAGOT LAGOT! 😈 HAHAHA! Try again, love!";
+
+    moveAppreciationNoButton();
+
+});
+
+
+function moveAppreciationNoButton() {
+
+    const area = document.querySelector(
+        "#appreciation .answer-container"
+    );
+
+    const areaRect = area.getBoundingClientRect();
+
+    const buttonRect = noAppreciationButton.getBoundingClientRect();
+
+    const maxX = Math.max(0, areaRect.width - buttonRect.width);
+
+    const maxY = Math.max(0, areaRect.height - buttonRect.height);
+
+    const randomX = Math.random() * maxX;
+
+    const randomY = Math.random() * maxY;
+
+    noAppreciationButton.style.position = "absolute";
+
+    noAppreciationButton.style.left = randomX + "px";
+
+    noAppreciationButton.style.top = randomY + "px";
+
+}
+
 
 function appreciationAnswer(answer) {
 
@@ -248,11 +291,6 @@ function appreciationAnswer(answer) {
         message.textContent =
             "CORRECT! Excellent taste in boyfriends! 😎❤️";
 
-    } else {
-
-        message.textContent =
-            "ERROR 404: Correct answer not found. Please reconsider! 😭";
-
     }
 
     setTimeout(function() {
@@ -262,6 +300,7 @@ function appreciationAnswer(answer) {
     }, 2000);
 
 }
+
 
 
 // 6. LOVE METER
