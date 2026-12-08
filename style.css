@@ -368,3 +368,10 @@ button:hover {
         margin: 15px 0;
     }
 }
+
+
+/* LEVEL 3 - RUNAWAY NO BUTTON */
+#appreciation .answer-container {
+    position: relative;
+    min-height: 170px;
+}
