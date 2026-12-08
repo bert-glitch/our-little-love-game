@@ -305,14 +305,37 @@ button:hover {
 }
 
 
+
+/* QUIZ INSTRUCTION */
 .quiz-instruction {
+    display: block;
+    width: 100%;
+    position: relative;
+
     background: #fff0f5;
     border: 2px dashed #ff8fab;
     color: #c44569;
+
     padding: 15px 20px;
     border-radius: 15px;
     margin: 20px 0;
+
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.7;
     text-align: center;
+
+    overflow-wrap: break-word;
 }
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 500px) {
+    .quiz-instruction {
+        display: block;
+        width: 100%;
+        padding: 14px 12px;
+        margin: 15px 0;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+}
+
